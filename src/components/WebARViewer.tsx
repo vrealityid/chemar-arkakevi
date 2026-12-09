@@ -584,29 +584,29 @@ export function WebARViewer({ moduleData, lang }: WebARViewerProps) {
                 <div
                   key="ws-ar1-h2so4"
                   slot="hotspot-ws-h2so4"
-                  data-position="-0.27 0.195 0.06"
+                  data-position="-0.27 0.205 0.05"
                   data-normal="0 0 1"
-                  className="pointer-events-none rounded-full border border-amber-300 bg-amber-50/95 px-2 py-0.5 text-[10px] font-bold text-amber-900 shadow-sm"
+                  className="pointer-events-none whitespace-nowrap rounded-full border border-amber-300 bg-amber-50/95 px-2 py-0.5 text-[10px] font-bold text-amber-900 shadow-sm"
                 >
-                  H₂SO₄ (0,1 M)
+                  H₂SO₄
                 </div>
                 <div
                   key="ws-ar1-hno3"
                   slot="hotspot-ws-hno3"
-                  data-position="0 0.195 0.06"
+                  data-position="0 0.205 0.05"
                   data-normal="0 0 1"
-                  className="pointer-events-none rounded-full border border-rose-200 bg-white/95 px-2 py-0.5 text-[10px] font-bold text-rose-800 shadow-sm"
+                  className="pointer-events-none whitespace-nowrap rounded-full border border-rose-200 bg-white/95 px-2 py-0.5 text-[10px] font-bold text-rose-800 shadow-sm"
                 >
-                  HNO₃ (0,1 M)
+                  HNO₃
                 </div>
                 <div
                   key="ws-ar1-ch3cooh"
                   slot="hotspot-ws-ch3cooh"
-                  data-position="0.27 0.195 0.06"
+                  data-position="0.27 0.205 0.05"
                   data-normal="0 0 1"
-                  className="pointer-events-none rounded-full border border-emerald-200 bg-white/95 px-2 py-0.5 text-[10px] font-bold text-emerald-800 shadow-sm"
+                  className="pointer-events-none whitespace-nowrap rounded-full border border-emerald-200 bg-white/95 px-2 py-0.5 text-[10px] font-bold text-emerald-800 shadow-sm"
                 >
-                  CH₃COOH (0,1 M)
+                  CH₃COOH
                 </div>
               </>
             )}
@@ -779,7 +779,7 @@ export function WebARViewer({ moduleData, lang }: WebARViewerProps) {
                 <span className="text-xs font-bold text-amber-900">
                   {lang === "id" ? "H₂SO₄ (Asam Kuat Diprotik)" : "H₂SO₄ (Diprotic Strong)"}
                 </span>
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-900">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-900">
                   {lang === "id" ? `Bohlam: ${ar1Metrics.h2so4BulbPct}%` : `Bulb: ${ar1Metrics.h2so4BulbPct}%`}
                 </span>
               </div>
@@ -804,7 +804,7 @@ export function WebARViewer({ moduleData, lang }: WebARViewerProps) {
               <span className="text-xs font-bold text-rose-800">
                 {lang === "id" ? "HNO₃ (Asam Kuat)" : "HNO₃ (Strong Acid)"}
               </span>
-              <span className="rounded-full bg-rose-100 px-2 py-0.5 font-mono text-[11px] font-bold text-rose-900">
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-rose-100 px-2 py-0.5 font-mono text-[11px] font-bold text-rose-900">
                 {lang === "id" ? `Bohlam: ${ar1Metrics.strongBulbPct}%` : `Bulb: ${ar1Metrics.strongBulbPct}%`}
               </span>
             </div>
@@ -829,7 +829,7 @@ export function WebARViewer({ moduleData, lang }: WebARViewerProps) {
               <span className="text-xs font-bold text-emerald-800">
                 {lang === "id" ? "CH₃COOH (Asam Lemah)" : "CH₃COOH (Weak Acid)"}
               </span>
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-900">
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-900">
                 {lang === "id" ? `Bohlam: ${ar1Metrics.weakBulbPct}%` : `Bulb: ${ar1Metrics.weakBulbPct}%`}
               </span>
             </div>

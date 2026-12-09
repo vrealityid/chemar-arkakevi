@@ -21,7 +21,7 @@ export const WORKSHEET_MODULES: ChemistryModule[] = [
     durationSeconds: 28,
     glbPath: "/models/worksheet/ar1_worksheet.glb",
     usdzPath: "/models/worksheet/ar1_worksheet.usdz",
-    cameraOrbit: "0deg 74deg 1.18m",
+    cameraOrbit: "0deg 74deg 1.48m",
     cameraTarget: "0m 0.14m 0m",
     macro: {
       id: "Pada konsentrasi 0,1 M, H₂SO₄ dan HNO₃ menyalakan lampu alat uji elektrolit sangat terang (100%), sedangkan CH₃COOH hanya menyalakan lampu redup (~20%, berfluktuasi 10–30%).",
@@ -68,7 +68,7 @@ export const WORKSHEET_MODULES: ChemistryModule[] = [
           id: "0–7 dtk: 10 molekul H₂SO₄, HNO₃, dan CH₃COOH masuk ke larutan. Bohlam masih mati (0 ion bebas).",
           en: "0–7 s: 10 molecules each of H₂SO₄, HNO₃, and CH₃COOH enter water. All bulbs stay off (0 free ions).",
         },
-        cameraOrbit: "0deg 74deg 1.18m",
+        cameraOrbit: "0deg 74deg 1.48m",
         cameraTarget: "0m 0.14m 0m",
         cameraLabel: { id: "3 Gelas", en: "3 Beakers" },
       },

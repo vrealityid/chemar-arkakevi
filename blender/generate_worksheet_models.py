@@ -318,11 +318,13 @@ def build_ar1_worksheet():
         return h_node, sp_cov, sp_ion
 
     def switch_h_mat(sp_cov, sp_ion, frame, is_ion):
+        r_cov = 0.0085
+        r_ion = 0.0105
         if frame > 1:
-            key_scale(sp_cov, frame - 1, 0.001 if not is_ion else 1.0)
-            key_scale(sp_ion, frame - 1, 1.0 if not is_ion else 0.001)
-        key_scale(sp_cov, frame, 0.001 if is_ion else 1.0)
-        key_scale(sp_ion, frame, 1.0 if is_ion else 0.001)
+            key_scale(sp_cov, frame - 1, 0.0001 if not is_ion else r_cov)
+            key_scale(sp_ion, frame - 1, r_ion if not is_ion else 0.0001)
+        key_scale(sp_cov, frame, 0.0001 if is_ion else r_cov)
+        key_scale(sp_ion, frame, r_ion if is_ion else 0.0001)
 
     def make_grid_pos(i, total=10):
         # 10 well-spaced positions inside cylinder r<=0.068, z in [0.022, 0.108]
@@ -362,13 +364,13 @@ def build_ar1_worksheet():
 
         # H1 (always ionizes at f_ion1)
         h1, h1c, h1i = make_h_ion_pair("H2SO4_H1", i, mol, (0.020, 0.011, 0.011))
-        key_scale(h1c, 1, 1.0); key_scale(h1i, 1, 0.001)
+        key_scale(h1c, 1, 0.0085); key_scale(h1i, 1, 0.0001)
         switch_h_mat(h1c, h1i, f_ion1, True)
 
         # H2 (stays bonded on HSO4- unless in h2so4_s2_map)
         h2_parent = mol if i in h2so4_s2_map else anion
         h2, h2c, h2i = make_h_ion_pair("H2SO4_H2", i, h2_parent, (-0.020, -0.011, 0.011))
-        key_scale(h2c, 1, 1.0); key_scale(h2i, 1, 0.001)
+        key_scale(h2c, 1, 0.0085); key_scale(h2i, 1, 0.0001)
 
         # Animate anion moving toward (+) electrode (-0.052) + continuous drift 14-28s
         key_loc(anion, 1, (0, 0, 0))
@@ -426,7 +428,7 @@ def build_ar1_worksheet():
             add_sphere_inst(f"Strong_O_{i}_{j}", (0.013 * math.cos(a), 0.013 * math.sin(a), 0), 0.008, mat_o, anion)
 
         h1, h1c, h1i = make_h_ion_pair("Strong", i, mol, (0.021, 0.0, 0.005))
-        key_scale(h1c, 1, 1.0); key_scale(h1i, 1, 0.001)
+        key_scale(h1c, 1, 0.0085); key_scale(h1i, 1, 0.0001)
         switch_h_mat(h1c, h1i, f_ion, True)
 
         key_loc(anion, 1, (0, 0, 0))
@@ -473,7 +475,7 @@ def build_ar1_worksheet():
         add_sphere_inst(f"Weak_O2_{i}", (0.014, -0.009, 0), 0.0075, mat_o, anion)
 
         h1, h1c, h1i = make_h_ion_pair("Weak", i, mol, (0.022, -0.011, 0.004))
-        key_scale(h1c, 1, 1.0); key_scale(h1i, 1, 0.001)
+        key_scale(h1c, 1, 0.0085); key_scale(h1i, 1, 0.0001)
         key_loc(anion, 1, (0, 0, 0))
         key_loc(h1, 1, (0.022, -0.011, 0.004))
 
@@ -493,23 +495,25 @@ def build_ar1_worksheet():
                 switch_h_mat(h1c, h1i, f_off, False)
 
     # --- UNIFIED BULB INTENSITY FORMULA ---
-    # intensity = min(1.0, free_H_plus / 10.0); 3D glow scale = max(0.001, intensity)
+    # intensity = min(1.0, free_H_plus / 10.0); 3D glow scale = max(0.001, intensity) * base_radius
     def key_bulb_schedule(label, events_f_count):
         glow = bulb_glows[label]
         halo = bulb_halos[label]
-        key_scale(glow, 1, 0.001)
-        key_scale(halo, 1, 0.001)
+        r_glow = 0.023
+        r_halo = 0.044
+        key_scale(glow, 1, 0.001 * r_glow)
+        key_scale(halo, 1, 0.001 * r_halo)
         prev_s = 0.001
         for f, cnt in events_f_count:
             s = max(0.001, min(1.0, cnt / 10.0))
             if f > 2:
-                key_scale(glow, f - 1, prev_s)
-                key_scale(halo, f - 1, prev_s)
-            key_scale(glow, f, s)
-            key_scale(halo, f, s)
+                key_scale(glow, f - 1, prev_s * r_glow)
+                key_scale(halo, f - 1, prev_s * r_halo)
+            key_scale(glow, f, s * r_glow)
+            key_scale(halo, f, s * r_halo)
             prev_s = s
-        key_scale(glow, FRAME_END, prev_s)
-        key_scale(halo, FRAME_END, prev_s)
+        key_scale(glow, FRAME_END, prev_s * r_glow)
+        key_scale(halo, FRAME_END, prev_s * r_halo)
 
     # Build cumulative H2SO4 count schedule
     h2so4_sorted = sorted(h2so4_h_events, key=lambda x: x[0])
@@ -688,17 +692,17 @@ def build_ar2_worksheet():
     key_loc(proton, FRAME_END, p_arrive)
 
     # Proton material switch: covalent (f1..102) -> orange H+ (f104..211) -> hidden (f212..384)
-    key_scale(p_cov, 1, 1.0); key_scale(p_cov, 102, 1.0); key_scale(p_cov, 104, 0.001); key_scale(p_cov, FRAME_END, 0.001)
-    key_scale(p_ion, 1, 0.001); key_scale(p_ion, 102, 0.001); key_scale(p_ion, 104, 1.0)
-    key_scale(p_ion, 211, 1.0); key_scale(p_ion, 212, 0.001); key_scale(p_ion, FRAME_END, 0.001)
+    key_scale(p_cov, 1, R_H); key_scale(p_cov, 102, R_H); key_scale(p_cov, 104, 0.0001); key_scale(p_cov, FRAME_END, 0.0001)
+    key_scale(p_ion, 1, 0.0001); key_scale(p_ion, 102, 0.0001); key_scale(p_ion, 104, R_H * 1.15)
+    key_scale(p_ion, 211, R_H * 1.15); key_scale(p_ion, 212, 0.0001); key_scale(p_ion, FRAME_END, 0.0001)
 
     # Flash on proton arrival
     key_loc(flash, 1, p_arrive)
-    key_scale(flash, 1, 0.001)
-    key_scale(flash, 206, 0.001)
-    key_scale(flash, 212, 1.2)
-    key_scale(flash, 224, 0.001)
-    key_scale(flash, FRAME_END, 0.001)
+    key_scale(flash, 1, 0.0001)
+    key_scale(flash, 206, 0.0001)
+    key_scale(flash, 212, 0.026)
+    key_scale(flash, 224, 0.0001)
+    key_scale(flash, FRAME_END, 0.0001)
 
     export_pair("ar2_worksheet", FRAME_END)
 
