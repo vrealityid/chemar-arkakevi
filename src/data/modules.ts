@@ -31,6 +31,7 @@ export interface QuickCheckItem {
 export interface ChemistryModule {
   id: "ar1" | "ar2" | "ar3" | "ar4";
   code: string;
+  shortTitle: BilingualText;
   title: BilingualText;
   subtitle: BilingualText;
   durationSeconds: number;
@@ -52,6 +53,10 @@ export const CHEMISTRY_MODULES: ChemistryModule[] = [
   {
     id: "ar1",
     code: "AR 1",
+    shortTitle: {
+      id: "Ionisasi & Elektrolit",
+      en: "Ionization & Bulb",
+    },
     title: {
       id: "Ionisasi Asam Kuat vs Asam Lemah & Uji Elektrolit",
       en: "Strong vs Weak Acid Ionization & Electrolyte Test",
@@ -175,6 +180,10 @@ export const CHEMISTRY_MODULES: ChemistryModule[] = [
   {
     id: "ar2",
     code: "AR 2",
+    shortTitle: {
+      id: "Transfer Proton",
+      en: "Proton Transfer",
+    },
     title: {
       id: "Transfer Proton Brønsted–Lowry (HNO₃ + H₂O)",
       en: "Brønsted–Lowry Proton Transfer (HNO₃ + H₂O)",
@@ -255,6 +264,10 @@ export const CHEMISTRY_MODULES: ChemistryModule[] = [
   {
     id: "ar3",
     code: "AR 3",
+    shortTitle: {
+      id: "Reaksi CaCO₃",
+      en: "CaCO₃ Reaction",
+    },
     title: {
       id: "Reaksi Asam dengan CaCO₃ (Laju Gelembung CO₂)",
       en: "Acid Reaction with CaCO₃ (CO₂ Bubble Rate)",
@@ -344,6 +357,10 @@ export const CHEMISTRY_MODULES: ChemistryModule[] = [
   {
     id: "ar4",
     code: "AR 4",
+    shortTitle: {
+      id: "Titrasi BTB",
+      en: "BTB Titration",
+    },
     title: {
       id: "Titrasi Asam–Basa dengan Indikator Bromtimol Biru",
       en: "Acid–Base Titration with Bromothymol Blue",

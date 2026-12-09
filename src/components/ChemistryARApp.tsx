@@ -99,16 +99,16 @@ export function ChemistryARApp() {
   const isCorrect = selectedOption === activeModule.quickCheck.correctId;
 
   return (
-    <div className="flex min-h-dvh w-full max-w-full flex-col overflow-x-hidden bg-[#f4f7f6] text-[#102a24]">
+    <div className="flex min-h-dvh w-full max-w-full flex-col bg-[#f4f7f6] text-[#102a24]">
       {/* Header (hidden in Moodle ?embed=1 mode; replaced with compact bar) */}
       {!isEmbed ? (
         <header className="border-b border-[#d5e2df] bg-white">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0d6e5c] text-white shadow-sm">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0d6e5c] text-white shadow-sm">
                 <FlaskConical className="h-5 w-5" aria-hidden="true" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm font-bold tracking-tight text-[#102a24]">
                   ChemAR · Acid &amp; Base Lab
                 </p>
@@ -120,26 +120,29 @@ export function ChemistryARApp() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => setMoodleOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#d5e2df] bg-[#f4f7f6] px-3 py-2 text-xs font-semibold text-[#102a24] hover:bg-[#e6f4f1]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#d5e2df] bg-[#f4f7f6] px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[#102a24] hover:bg-[#e6f4f1]"
               >
-                <Share2 className="h-3.5 w-3.5 text-[#0d6e5c]" aria-hidden="true" />
-                <span>{lang === "id" ? "Integrasi Moodle" : "Moodle Embed"}</span>
+                <Share2 className="h-3.5 w-3.5 shrink-0 text-[#0d6e5c]" aria-hidden="true" />
+                <span className="sm:hidden">Moodle</span>
+                <span className="hidden sm:inline">
+                  {lang === "id" ? "Integrasi Moodle" : "Moodle Embed"}
+                </span>
               </button>
 
               <div
                 role="group"
                 aria-label={lang === "id" ? "Pilih Bahasa" : "Language Switcher"}
-                className="inline-flex rounded-xl border border-[#d5e2df] bg-[#f4f7f6] p-1"
+                className="inline-flex min-h-[40px] items-center rounded-xl border border-[#d5e2df] bg-[#f4f7f6] p-1"
               >
                 <button
                   type="button"
                   onClick={() => handleToggleLang("id")}
                   aria-pressed={lang === "id"}
-                  className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
+                  className={`compact-pill rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                     lang === "id"
                       ? "bg-[#0d6e5c] text-white shadow-sm"
                       : "text-[#4a6660] hover:text-[#102a24]"
@@ -151,7 +154,7 @@ export function ChemistryARApp() {
                   type="button"
                   onClick={() => handleToggleLang("en")}
                   aria-pressed={lang === "en"}
-                  className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
+                  className={`compact-pill rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                     lang === "en"
                       ? "bg-[#0d6e5c] text-white shadow-sm"
                       : "text-[#4a6660] hover:text-[#102a24]"
@@ -173,7 +176,7 @@ export function ChemistryARApp() {
               <button
                 type="button"
                 onClick={() => handleToggleLang(lang === "id" ? "en" : "id")}
-                className="rounded-lg border border-[#d5e2df] bg-[#f4f7f6] px-2.5 py-1 text-xs font-bold text-[#102a24]"
+                className="compact-pill rounded-lg border border-[#d5e2df] bg-[#f4f7f6] px-2.5 py-1.5 text-xs font-bold text-[#102a24]"
               >
                 {lang === "id" ? "ID / EN" : "EN / ID"}
               </button>
@@ -181,9 +184,9 @@ export function ChemistryARApp() {
                 href={`/?scene=${activeModule.id}&lang=${lang}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg bg-[#0d6e5c] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#095446]"
+                className="touch-target inline-flex items-center gap-1 rounded-lg bg-[#0d6e5c] px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white hover:bg-[#095446]"
               >
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{lang === "id" ? "Buka AR Tab Penuh" : "Open Full AR Tab"}</span>
               </a>
             </div>
@@ -194,9 +197,9 @@ export function ChemistryARApp() {
       {/* Module Navigation Strip */}
       <nav
         aria-label={lang === "id" ? "Pilih Modul AR Kimia" : "Select Chemistry AR Module"}
-        className="border-b border-[#d5e2df] bg-white/75 backdrop-blur"
+        className="border-b border-[#d5e2df] bg-white/80 backdrop-blur"
       >
-        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-4 py-2.5 sm:px-6 md:grid-cols-4">
           {CHEMISTRY_MODULES.map((mod) => {
             const selected = mod.id === activeModule.id;
             return (
@@ -205,21 +208,21 @@ export function ChemistryARApp() {
                 type="button"
                 onClick={() => handleSelectModule(mod.id)}
                 aria-current={selected ? "page" : undefined}
-                className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-left text-xs transition ${
+                className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs transition sm:px-3 ${
                   selected
                     ? "border-[#0d6e5c] bg-[#0d6e5c] text-white shadow-sm"
                     : "border-[#d5e2df] bg-white text-[#102a24] hover:bg-[#e6f4f1]"
                 }`}
               >
                 <span
-                  className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold ${
+                  className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold ${
                     selected ? "bg-white/20 text-white" : "bg-[#e6f4f1] text-[#0d6e5c]"
                   }`}
                 >
                   {mod.code}
                 </span>
-                <span className="max-w-[200px] truncate font-semibold">
-                  {mod.title[lang]}
+                <span className="leading-snug font-semibold">
+                  {mod.shortTitle[lang]}
                 </span>
               </button>
             );
@@ -244,7 +247,7 @@ export function ChemistryARApp() {
 
           {/* Right 5 cols: Johnstone's Triangle & Quick Check Tabs */}
           <aside className="min-w-0 lg:col-span-5">
-            <div className="min-w-0 rounded-2xl border border-[#d5e2df] bg-white shadow-sm">
+            <div className="@container min-w-0 rounded-2xl border border-[#d5e2df] bg-white shadow-sm">
               <div
                 role="tablist"
                 aria-label={
@@ -252,7 +255,7 @@ export function ChemistryARApp() {
                     ? "Analisis Konsep Kimia"
                     : "Chemistry Concept Analysis"
                 }
-                className="flex overflow-x-auto border-b border-[#d5e2df] px-3"
+                className="grid grid-cols-3 border-b border-[#d5e2df]"
               >
                 <button
                   ref={(el) => {
@@ -265,9 +268,9 @@ export function ChemistryARApp() {
                   tabIndex={activeTab === "concepts" ? 0 : -1}
                   onClick={() => setActiveTab("concepts")}
                   onKeyDown={(e) => handleTabKeyDown(e, "concepts")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-3 text-xs font-bold whitespace-nowrap"
+                  className="flex flex-col items-center justify-center gap-1 px-1.5 py-2.5 text-center text-[11px] leading-tight font-bold @[420px]:flex-row @[420px]:gap-1.5 @[420px]:px-3 @[420px]:text-xs"
                 >
-                  <Atom className="h-4 w-4" aria-hidden="true" />
+                  <Atom className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{lang === "id" ? "Makro & Submikro" : "Macro & Submicro"}</span>
                 </button>
 
@@ -282,9 +285,9 @@ export function ChemistryARApp() {
                   tabIndex={activeTab === "symbolic" ? 0 : -1}
                   onClick={() => setActiveTab("symbolic")}
                   onKeyDown={(e) => handleTabKeyDown(e, "symbolic")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-3 text-xs font-bold whitespace-nowrap"
+                  className="flex flex-col items-center justify-center gap-1 px-1.5 py-2.5 text-center text-[11px] leading-tight font-bold @[420px]:flex-row @[420px]:gap-1.5 @[420px]:px-3 @[420px]:text-xs"
                 >
-                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                  <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{lang === "id" ? "Level Simbolik" : "Symbolic Level"}</span>
                 </button>
 
@@ -299,9 +302,9 @@ export function ChemistryARApp() {
                   tabIndex={activeTab === "check" ? 0 : -1}
                   onClick={() => setActiveTab("check")}
                   onKeyDown={(e) => handleTabKeyDown(e, "check")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-3 text-xs font-bold whitespace-nowrap"
+                  className="flex flex-col items-center justify-center gap-1 px-1.5 py-2.5 text-center text-[11px] leading-tight font-bold @[420px]:flex-row @[420px]:gap-1.5 @[420px]:px-3 @[420px]:text-xs"
                 >
-                  <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
+                  <BookOpenCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{lang === "id" ? "Cek Konsep" : "Quick Check"}</span>
                 </button>
               </div>
@@ -382,13 +385,6 @@ export function ChemistryARApp() {
                       ? "Panah tunggal (→) menunjukkan asam terionisasi sempurna; panah ganda (⇌) menunjukkan reaksi ionisasi bolak-balik pada asam lemah."
                       : "A single arrow (→) indicates complete ionization for strong acids; double arrows (⇌) indicate reversible ionization equilibrium for weak acids."}
                   </p>
-                  {activeModule.notes && activeModule.notes.length > 0 && (
-                    <ul className="list-disc space-y-1 rounded-xl border border-amber-200 bg-amber-50/70 p-3 pl-7 text-xs leading-relaxed text-amber-950">
-                      {activeModule.notes.map((note, idx) => (
-                        <li key={idx}>{note[lang]}</li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
               </div>
 

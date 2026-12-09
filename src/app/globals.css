@@ -21,6 +21,22 @@ body {
   background: var(--surface);
   color: var(--ink);
   min-block-size: 100dvh;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
 }
 
 /* Fail-open guard while custom <model-viewer> upgrades */
@@ -54,8 +70,7 @@ model-viewer {
 /* Accessible tab underline (not color-alone per WCAG 1.4.1) */
 [role="tab"] {
   position: relative;
-  flex: none;
-  min-block-size: 40px;
+  min-block-size: 44px;
 }
 
 [role="tab"][aria-selected="true"] {
@@ -70,9 +85,12 @@ model-viewer {
 }
 
 @media (pointer: coarse) {
-  button,
-  [role="tab"] {
+  :where(button:not(.compact-pill), [role="tab"], a.touch-target) {
     min-block-size: 44px;
     min-inline-size: 44px;
+  }
+
+  input[type="range"] {
+    min-block-size: 44px;
   }
 }

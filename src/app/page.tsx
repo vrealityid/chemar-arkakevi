@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { ChemistryARApp } from "@/components/ChemistryARApp";
+import { VariantRouter } from "@/components/VariantRouter";
+import { getServerVariant } from "@/lib/variant";
 
 export default function HomePage() {
   return (
@@ -10,7 +11,7 @@ export default function HomePage() {
         </div>
       }
     >
-      <ChemistryARApp />
+      <VariantRouter initialVariant={getServerVariant()} />
     </Suspense>
   );
 }

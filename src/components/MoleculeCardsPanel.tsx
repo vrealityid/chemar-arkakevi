@@ -122,7 +122,7 @@ export function MoleculeCardsPanel({ currentTime, lang }: MoleculeCardsPanelProp
       </p>
 
       {stage === "B" && (
-        <div className="mt-2 flex items-center justify-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5 font-mono text-xs font-bold text-orange-900">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5 text-center font-mono text-xs font-bold text-orange-900">
           <span>H₃O⁺</span>
           <span aria-hidden="true">── H⁺ ──▶</span>
           <span>OH⁻</span>
@@ -132,7 +132,7 @@ export function MoleculeCardsPanel({ currentTime, lang }: MoleculeCardsPanelProp
       )}
 
       {stage === "D" && (
-        <div className="mt-2 flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-xs font-bold text-blue-900">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-center font-mono text-xs font-bold text-blue-900">
           <span className="text-amber-700">HIn (–OH)</span>
           <span aria-hidden="true">+ OH⁻ ──▶</span>
           <span className="text-blue-700">In⁻ (–O⁻, konjugasi biru)</span>
