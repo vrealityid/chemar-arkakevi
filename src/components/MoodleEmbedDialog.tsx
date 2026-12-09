@@ -19,7 +19,9 @@ export function MoodleEmbedDialog({
 }: MoodleEmbedDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [origin, setOrigin] = useState("https://your-webar-domain.vercel.app");
+  const [origin, setOrigin] = useState(
+    process.env.NEXT_PUBLIC_APP_URL || "https://arkakevi.vrealityid.com"
+  );
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -36,6 +38,26 @@ export function MoodleEmbedDialog({
       dialog.close();
     }
   }, [open]);
+
+  // Light-dismiss fallback for browsers without <dialog closedby="any"> (e.g. Safari)
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+
+    const handleBackdropClick = (event: MouseEvent) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) dialog.close();
+    };
+
+    dialog.addEventListener("click", handleBackdropClick);
+    return () => dialog.removeEventListener("click", handleBackdropClick);
+  }, []);
 
   const directUrl = `${origin}/?scene=${activeModule.id}&lang=${lang}`;
   const embedUrl = `${origin}/?scene=${activeModule.id}&lang=${lang}&embed=1`;
@@ -63,24 +85,25 @@ export function MoodleEmbedDialog({
     <dialog
       ref={dialogRef}
       onClose={onClose}
+      {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby="moodle-dialog-title"
-      className="m-auto w-[min(92vw,680px)] rounded-2xl border border-[#d5e2df] bg-white p-0 text-[#102a24] shadow-2xl backdrop:bg-black/50"
+      className="m-auto flex max-h-[90dvh] w-[min(92vw,680px)] flex-col overflow-hidden rounded-2xl border border-[#d5e2df] bg-white p-0 text-[#102a24] shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-[2px]"
     >
-      <div className="flex items-center justify-between border-b border-[#d5e2df] px-5 py-4">
-        <h2 id="moodle-dialog-title" className="text-lg font-bold">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#d5e2df] px-4 py-3.5 sm:px-5 sm:py-4">
+        <h2 id="moodle-dialog-title" className="text-base font-bold sm:text-lg">
           {lang === "id" ? "Integrasi ke Moodle LMS" : "Moodle LMS Integration"}
         </h2>
         <button
           type="button"
           onClick={onClose}
           aria-label={lang === "id" ? "Tutup dialog" : "Close dialog"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#d5e2df] text-[#4a6660] hover:bg-[#f4f7f6]"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#d5e2df] text-[#4a6660] hover:bg-[#f4f7f6]"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="space-y-4 p-5 text-sm leading-relaxed">
+      <div className="space-y-4 overflow-y-auto p-4 text-sm leading-relaxed sm:p-5">
         <p className="text-[#4a6660]">
           {lang === "id"
             ? "Proyek WebAR ini sudah dikonfigurasi agar dapat ditautkan atau di-embed ke Moodle (Page, Lesson, atau aktivitas URL) untuk modul "
@@ -88,8 +111,8 @@ export function MoodleEmbedDialog({
           <strong className="text-[#102a24]">{activeModule.code}</strong>.
         </p>
 
-        <div className="rounded-xl border border-[#d5e2df] bg-[#f4f7f6] p-4">
-          <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="rounded-xl border border-[#d5e2df] bg-[#f4f7f6] p-3.5 sm:p-4">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-semibold text-[#102a24]">
               {lang === "id"
                 ? "Opsi 1 (Paling Andal untuk AR HP): Aktivitas URL Moodle"
@@ -98,7 +121,7 @@ export function MoodleEmbedDialog({
             <button
               type="button"
               onClick={() => copyText("url", directUrl)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0d6e5c] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#095446]"
+              className="compact-pill inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#0d6e5c] px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white hover:bg-[#095446]"
             >
               {copiedKey === "url" ? (
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -124,8 +147,8 @@ export function MoodleEmbedDialog({
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#d5e2df] bg-[#f4f7f6] p-4">
-          <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="rounded-xl border border-[#d5e2df] bg-[#f4f7f6] p-3.5 sm:p-4">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-semibold text-[#102a24]">
               {lang === "id"
                 ? "Opsi 2: Embed Iframe di Moodle Page / Label"
@@ -134,7 +157,7 @@ export function MoodleEmbedDialog({
             <button
               type="button"
               onClick={() => copyText("iframe", iframeSnippet)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0d6e5c] bg-white px-3 py-1.5 text-xs font-medium text-[#0d6e5c] hover:bg-[#e6f4f1]"
+              className="compact-pill inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#0d6e5c] bg-white px-3 py-1.5 text-xs font-medium whitespace-nowrap text-[#0d6e5c] hover:bg-[#e6f4f1]"
             >
               {copiedKey === "iframe" ? (
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
